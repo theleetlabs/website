@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get updates | theleetlabs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Get an email when a beta from The Leet Labs opens or there is something new.">
+<meta name="theme-color" content="#1f2123">
+<link rel="canonical" href="https://theleetlabs.com/updates.html">
+<meta property="og:url" content="https://theleetlabs.com/updates.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Get updates | theleetlabs">
+<meta property="og:description" content="Get an email when a beta opens or there is something new.">
+<meta property="og:image" content="https://theleetlabs.com/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="We build stuff. The Leet Labs logo, a grey hexagon with an orange cube inside.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/LeetGrid-2.2-RC1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/LeetSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap dark">
+  <a class="brand" href="./"><img src="assets/img/lockup-white.svg" width="1987" height="512" alt="theleetlabs"></a>
+  <nav aria-label="Main">
+    <a href="./#ai-tools">AI tools</a>
+    <a href="./#apps">Apps</a>
+    <a href="fonts.html">Fonts</a>
+    <a href="updates.html" aria-current="page">Updates</a>
+  </nav>
+  <a class="gh" href="https://github.com/theleetlabs">GitHub</a>
+  <button class="mode" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z"/></svg></button>
+</header>
+
+<main id="main">
+
+<section class="mast dark">
+  <div class="wrap">
+    <div class="mast-text">
+      <h1>Get updates.</h1>
+      <p>Our betas are coming soon. Leave your email and we'll write when one opens or there's something new.</p>
+    </div>
+  </div>
+</section>
+
+<section class="join">
+  <div class="wrap signup">
+    <h2>Stay posted</h2>
+    <!-- To turn this on: add the Buttondown username to the end of the action, remove "disabled" from the button and delete the #signup-off line. -->
+    <form class="notify" id="updates" action="https://buttondown.com/api/emails/embed-subscribe/" method="post">
+      <label for="email">Your email</label>
+      <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      <fieldset>
+        <legend>What would you like to hear about? <span>(optional)</span></legend>
+        <label><input type="checkbox" name="tag" value="ai-tools">AI tools</label>
+        <label><input type="checkbox" name="tag" value="apps">Apps</label>
+        <label><input type="checkbox" name="tag" value="fonts">Fonts</label>
+      </fieldset>
+      <input type="hidden" name="embed" value="1">
+      <button class="btn" type="submit" aria-describedby="signup-off" disabled>Sign up</button>
+      <p class="fine" id="signup-off">Sign-ups aren't open yet. Please check back soon.</p>
+      <p class="fine">We'll email you a link to confirm your address, and you're on the list once you click it. We'll only use your email to send updates, and you can unsubscribe at any time.</p>
+    </form>
+  </div>
+</section>
+
+<div class="end">
+<footer class="dark">
+    <div class="dots"><p class="wordmark" aria-hidden="true">theleetlabs</p></div>
+    <div class="wrap foot">
+      <p>© 2026 The Leet Labs</p>
+      <p>Set in Leet Grid, Leet Sans and Leet Mono</p>
+    </div>
+  </footer>
+</div>
+
+</main>
+<script>
+// Links like updates.html?for=apps arrive with that box ticked.
+{
+  const topic = new URLSearchParams(location.search).get("for");
+  document.querySelectorAll("#updates [name=tag]").forEach(box => { if (box.value === topic) box.checked = true; });
+}
+</script>
+</body>
+</html>
