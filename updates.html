@@ -46,7 +46,7 @@
   <div class="wrap">
     <div class="mast-text">
       <h1>Get updates.</h1>
-      <p>Our betas are coming soon. Leave your email and we'll write when one opens or there's something new.</p>
+      <p>Our betas are coming soon. Send us a quick email and we'll write when one opens or there's something new.</p>
     </div>
   </div>
 </section>
@@ -54,20 +54,16 @@
 <section class="join">
   <div class="wrap signup">
     <h2>Stay posted</h2>
-    <!-- To turn this on: add the Buttondown username to the end of the action, remove "disabled" from the button and delete the #signup-off line. -->
-    <form class="notify" id="updates" action="https://buttondown.com/api/emails/embed-subscribe/" method="post">
-      <label for="email">Your email</label>
-      <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+    <form class="notify" id="updates">
       <fieldset>
         <legend>What would you like to hear about? <span>(optional)</span></legend>
-        <label><input type="checkbox" name="tag" value="ai-tools">AI tools</label>
-        <label><input type="checkbox" name="tag" value="apps">Apps</label>
-        <label><input type="checkbox" name="tag" value="fonts">Fonts</label>
+        <label><input type="checkbox" value="ai-tools"><span>AI tools</span></label>
+        <label><input type="checkbox" value="apps"><span>Apps</span></label>
+        <label><input type="checkbox" value="fonts"><span>Fonts</span></label>
       </fieldset>
-      <input type="hidden" name="embed" value="1">
-      <button class="btn" type="submit" aria-describedby="signup-off" disabled>Sign up</button>
-      <p class="fine" id="signup-off">Sign-ups aren't open yet. Please check back soon.</p>
-      <p class="fine">We'll email you a link to confirm your address, and you're on the list once you click it. We'll only use your email to send updates, and you can unsubscribe at any time. <a href="privacy.html">How we handle your information</a></p>
+      <a class="btn" id="ask" href="mailto:hello@theleetlabs.com?subject=Send%20me%20updates&amp;body=Hi%2C%20please%20send%20me%20updates%20from%20The%20Leet%20Labs.">Get updates by email</a>
+      <p class="fine">This opens an email to us in your own email app. Press send and we'll add you to the list. If it doesn't open, write to <a href="mailto:hello@theleetlabs.com">hello@theleetlabs.com</a>.</p>
+      <p class="fine">We'll only use your email to send updates, and you can ask us to stop at any time. <a href="privacy.html">How we handle your information</a></p>
     </form>
   </div>
 </section>
@@ -86,10 +82,17 @@
 
 </main>
 <script>
-// Links like updates.html?for=apps arrive with that box ticked.
+// Links like updates.html?for=apps arrive with that box ticked. The ticked topics go into the email.
 {
   const topic = new URLSearchParams(location.search).get("for");
-  document.querySelectorAll("#updates [name=tag]").forEach(box => { if (box.value === topic) box.checked = true; });
+  const boxes = [...document.querySelectorAll("#updates [type=checkbox]")];
+  const write = () => {
+    const picked = boxes.filter(b => b.checked).map(b => b.nextElementSibling.textContent);
+    const body = "Hi, please send me updates from The Leet Labs" + (picked.length ? " about: " + picked.join(", ") : "") + ".";
+    document.getElementById("ask").href = "mailto:hello@theleetlabs.com?subject=" + encodeURIComponent("Send me updates") + "&body=" + encodeURIComponent(body);
+  };
+  boxes.forEach(b => { if (b.value === topic) b.checked = true; b.addEventListener("change", write); });
+  addEventListener("pageshow", write); // browsers restore ticked boxes when you go back
 }
 </script>
 </body>
