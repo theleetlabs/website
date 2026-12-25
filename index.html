@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <title>theleetlabs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="We build stuff: AI tools, apps and fonts.">
-<meta name="theme-color" content="#1f2123">
+<meta name="description" content="We build stuff. Our first release is Leet Type, three free fonts for games, code and interfaces.">
+<meta name="theme-color" content="#f6f5ef">
 <link rel="canonical" href="https://theleetlabs.com/">
 <meta property="og:url" content="https://theleetlabs.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="theleetlabs">
-<meta property="og:description" content="We build stuff: AI tools, apps and fonts.">
+<meta property="og:description" content="We build stuff. Our first release is Leet Type, three free fonts for games, code and interfaces.">
 <meta property="og:image" content="https://theleetlabs.com/assets/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,92 +21,100 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/LeetGrid-2.2-RC1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/LeetSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="theme.js?v=2"></script>
 </head>
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top wrap dark">
-  <a class="brand" href="#main"><img src="assets/img/lockup-white.svg" width="1987" height="512" alt="theleetlabs"></a>
+<header class="top wrap">
+  <a class="brand" href="#main" aria-label="theleetlabs, home"></a>
   <nav aria-label="Main">
-    <a href="#ai-tools">AI tools</a>
-    <a href="#apps">Apps</a>
-    <a href="fonts.html">Fonts</a>
+    <a href="leet-type/">Fonts</a>
     <a href="updates.html">Updates</a>
+    <a class="gh" href="https://github.com/theleetlabs">GitHub</a>
   </nav>
-  <a class="gh" href="https://github.com/theleetlabs">GitHub</a>
   <button class="mode" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z"/></svg></button>
 </header>
 
 <main id="main">
 
-<section class="mast home dark">
-  <div class="wrap">
-    <h1>We build stuff.</h1>
-    <img src="assets/img/hero-mark.svg" width="432" height="460" alt="">
+<section class="hero">
+  <div class="stage" id="stage">
+    <div class="wall"><h1 class="phrase">We <br class="narrow">build <br>stuff<i>.</i></h1></div>
+  </div>
+  <div class="wrap sizer" id="sizer" hidden>
+    <label for="size">Size</label>
+    <div class="track"><input id="size" type="range" min="0" max="100" step="0.1" value="100"></div>
+    <output for="size" class="f-grid"></output>
   </div>
 </section>
 
-<div class="wrap cats">
-    <section class="cat" id="ai-tools">
-      <h2>AI tools</h2>
-      <p>Tools for building with AI agents and models.</p>
-      <div><p class="status">Beta coming soon</p><a class="btn" href="updates.html?for=ai-tools">Get updates by email<span class="sr"> about AI tools</span></a></div>
-    </section>
-    <section class="cat" id="apps">
-      <h2>Apps</h2>
-      <p>Small, private apps for your computer.</p>
-      <div><p class="status">Beta coming soon</p><a class="btn" href="updates.html?for=apps">Get updates by email<span class="sr"> about apps</span></a></div>
-    </section>
-    <section class="cat" id="fonts">
-      <h2>Fonts</h2>
-      <p>Leet Type is three free fonts for games, code and interfaces.</p>
-      <div><p class="status">Out now</p><a class="btn" href="fonts.html">See the fonts</a></div>
-    </section>
-</div>
+<section class="release wrap">
+  <div class="release-head">
+    <h2>Leet Type</h2>
+    <div>
+      <p>Our first release is three free fonts, and this whole site is set in them.</p>
+      <a class="btn" href="leet-type/">See Leet Type</a>
+    </div>
+  </div>
 
-<section class="panel">
-  <div class="wrap">
-    <div class="head">
-      <h2>Leet Type</h2>
-      <div>
-        <p class="lead">Our first release. We made our own fonts, and this whole site is set in them.</p>
-        <p class="get"><a class="btn" href="fonts.html">See the fonts</a></p>
-        <p class="fine">Free under the SIL Open Font License, including for commercial work.</p>
+  <!-- Laid out like the cube in the logo: a top face, a left face and a right face. -->
+  <div class="faces">
+    <article class="face face-top">
+      <p class="sample f-grid" id="timer">0:58.31</p>
+      <div class="say">
+        <h3 class="f-grid"><a href="leet-type/#leet-grid">Leet Grid</a></h3>
+        <p>For game UI and titles. The numbers are all the same width, so a running timer stays still.</p>
+        <button class="btn" type="button" id="timer-go">Start the timer</button>
       </div>
-    </div>
-    <figure>
-      <a href="fonts.html"><img src="assets/img/leet-grid-racing-1200.webp"
-          srcset="assets/img/leet-grid-racing-1200.webp 1200w, assets/img/leet-grid-racing.webp 2000w"
-          sizes="(min-width: 1220px) 1120px, 92vw" width="2000" height="1125" loading="lazy"
-          alt="A racing game with its display set in Leet Grid. It shows position 3 of 8, lap 2 of 3, a lap time of 0:58.31, a speed of 187 km/h and a short leaderboard. The banner over the track and the trackside boards use the font too."></a>
-      <figcaption>Leet Grid in a racing game</figcaption>
-    </figure>
+    </article>
+    <article class="face face-left">
+      <p class="sample f-mono" id="code">lap += 1;</p>
+      <div class="say">
+        <h3 class="f-mono"><a href="leet-type/#leet-mono">Leet Mono</a></h3>
+        <p>For code editors and terminals, in three weights.</p>
+        <fieldset class="f-mono" id="weights"><legend class="sr">Weight</legend>
+          <label style="font-weight:100"><input type="radio" name="w" value="100"><span>Thin</span></label>
+          <label><input type="radio" name="w" value="400" checked><span>Regular</span></label>
+          <label style="font-weight:700"><input type="radio" name="w" value="700"><span>Bold</span></label>
+        </fieldset>
+      </div>
+    </article>
+    <article class="face face-right">
+      <p class="sample f-sans" id="hello" lang="pl" aria-live="polite">Cześć!</p>
+      <div class="say">
+        <h3 class="f-sans"><a href="leet-type/#leet-sans">Leet Sans</a></h3>
+        <p>For menus, buttons and short text, with accents for many languages.</p>
+        <button class="btn" type="button" id="hello-go">Say it in Czech</button>
+      </div>
+    </article>
   </div>
-</section>
-
-<section class="panel next">
-  <div class="wrap next-in">
-    <h2>More coming.</h2>
-    <div class="notify">
-      <p>Get an email when a beta opens or there's something new.</p>
-      <a class="btn" href="updates.html">Get updates by email</a>
-      <p class="fine">Got a question? Email us at <a href="mailto:hello@theleetlabs.com">hello@theleetlabs.com</a>.</p>
-    </div>
-  </div>
-  <footer class="dark">
-    <div class="dots"><p class="wordmark" aria-hidden="true">theleetlabs</p></div>
-    <div class="wrap foot">
-      <p>© 2026 The Leet Labs</p>
-      <p><a href="mailto:hello@theleetlabs.com">hello@theleetlabs.com</a></p>
-      <p><a href="privacy.html">Privacy</a></p>
-      <p>Set in Leet Grid, Leet Sans and Leet Mono</p>
-    </div>
-  </footer>
 </section>
 
 </main>
+
+<footer class="end dark">
+  <div class="wrap more">
+    <div>
+      <h2>More coming.</h2>
+      <p>Get an email when a beta opens or there's something new.</p>
+      <a class="btn" href="updates.html">Get updates by email</a>
+    </div>
+    <img src="assets/img/hero-mark.svg" width="432" height="460" alt="" loading="lazy">
+  </div>
+  <button class="wordmark" type="button" aria-label="theleetlabs. Press to shake the letters."><span>the</span><span>leet</span><span>labs</span></button>
+  <div class="wrap foot">
+    <p>© 2026 The Leet Labs</p>
+    <p><a href="mailto:hello@theleetlabs.com">hello@theleetlabs.com</a></p>
+    <p><a href="privacy.html">Privacy</a></p>
+    <p><a href="https://github.com/theleetlabs">GitHub</a></p>
+  </div>
+</footer>
+
+<div class="toast dark" id="toast" role="status"></div>
+<script src="site.js?v=2"></script>
+<script src="home.js?v=2"></script>
 </body>
 </html>
