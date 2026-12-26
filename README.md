@@ -14,6 +14,7 @@ Then open http://localhost:4137. To deploy, upload this folder to any static hos
 - Light mode is the default. `theme.js` remembers when someone picks dark.
 - The style and script links end in `?v=4`. Raise the number on every page when you change those files, so visitors don't get old copies.
 - The header and footer are repeated on all four pages, so change them in each one.
+- The Discord invite is in the header and footer of all four pages, and on a button on the home page. If the invite changes, replace it in each one.
 - Don't name unreleased products anywhere in this folder, including comments, file names and form values. Use the category and "Beta coming soon".
 - `style.css` starts with the colour and font variables.
 - Each gallery picture has two files in `assets/img`: 2000 px wide, and a `-1200` copy for smaller screens. To add one, copy a `<figure>` in `#gallery`.
