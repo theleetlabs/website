@@ -21,8 +21,8 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/LeetGrid-2.2-RC1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/LeetSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
-<script src="theme.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="theme.js?v=4"></script>
 </head>
 <body>
 
@@ -40,15 +40,23 @@
 
 <main id="main">
 
-<section class="hero">
-  <div class="stage" id="stage">
-    <div class="wall"><h1 class="phrase">We <br class="narrow">build <br>stuff<i>.</i></h1></div>
-  </div>
-  <div class="wrap sizer" id="sizer" hidden>
-    <label for="size">Size</label>
-    <div class="track"><input id="size" type="range" min="0" max="100" step="0.1" value="100"></div>
-    <output for="size" class="f-grid"></output>
-  </div>
+<section class="hero wrap">
+  <h1>We <br>build <br>stuff<i>.</i></h1>
+  <!-- The logo, centred on 0,0. Small cubes stack up, then the two halves of the shell close around them. The motion is in style.css. -->
+  <svg class="build" viewBox="-162 -187 324 374" aria-hidden="true">
+    <defs><g id="block"><path class="c-top" d="M0 0L20.7-12L0-23.9L-20.7-12Z"/><path class="c-left" d="M0 0L-20.7-12V12L0 23.9Z"/><path class="c-right" d="M0 0L20.7-12V12L0 23.9Z"/></g></defs>
+    <g class="inside"><path class="i-left" d="M0 0L-85.1 49.1V-49.1L0-98.3Z"/><path class="i-right" d="M0 0V-98.3L85.1-49.1V49.1Z"/><path class="i-floor" d="M0 0L85.1 49.1L0 98.3L-85.1 49.1Z"/></g>
+    <g class="half half-a"><path class="s-rim" d="M0-184.9L-160.1-92.4L-85.1-49.1L0-98.3Z"/><path class="s-left" d="M-85.1-49.1L-160.1-92.4V92.4L0 184.9V98.3L-85.1 49.1Z"/></g>
+    <g class="half half-b"><path class="s-base" d="M0 184.9L160.1 92.4L85.1 49.1L0 98.3Z"/><path class="s-right" d="M85.1 49.1L160.1 92.4V-92.4L0-184.9V-98.3L85.1-49.1Z"/></g>
+    <g class="zoom">
+      <g class="blocks">
+        <use href="#block" x="0" y="0" style="--n:0"/><use href="#block" x="-20.7" y="12" style="--n:1"/><use href="#block" x="20.7" y="12" style="--n:2"/><use href="#block" x="-41.4" y="23.9" style="--n:3"/><use href="#block" x="0" y="23.9" style="--n:4"/><use href="#block" x="41.4" y="23.9" style="--n:5"/><use href="#block" x="-20.7" y="35.9" style="--n:6"/><use href="#block" x="20.7" y="35.9" style="--n:7"/><use href="#block" x="0" y="47.9" style="--n:8"/>
+        <use href="#block" x="0" y="-23.9" style="--n:9"/><use href="#block" x="-20.7" y="-12" style="--n:10"/><use href="#block" x="20.7" y="-12" style="--n:11"/><use href="#block" x="-41.4" y="0" style="--n:12"/><use href="#block" x="0" y="0" style="--n:13"/><use href="#block" x="41.4" y="0" style="--n:14"/><use href="#block" x="-20.7" y="12" style="--n:15"/><use href="#block" x="20.7" y="12" style="--n:16"/><use href="#block" x="0" y="23.9" style="--n:17"/>
+        <use href="#block" x="0" y="-47.9" style="--n:18"/><use href="#block" x="-20.7" y="-35.9" style="--n:19"/><use href="#block" x="20.7" y="-35.9" style="--n:20"/><use href="#block" x="-41.4" y="-23.9" style="--n:21"/><use href="#block" x="0" y="-23.9" style="--n:22"/><use href="#block" x="41.4" y="-23.9" style="--n:23"/><use href="#block" x="-20.7" y="-12" style="--n:24"/><use href="#block" x="20.7" y="-12" style="--n:25"/><use href="#block" x="0" y="0" style="--n:26"/>
+      </g>
+      <g class="whole"><path class="c-top" d="M0 0L62.1-35.9L0-71.8L-62.1-35.9Z"/><path class="c-left" d="M0 0L-62.1-35.9V35.9L0 71.8Z"/><path class="c-right" d="M0 0L62.1-35.9V35.9L0 71.8Z"/></g>
+    </g>
+  </svg>
 </section>
 
 <section class="release wrap">
@@ -114,7 +122,7 @@
 </footer>
 
 <div class="toast dark" id="toast" role="status"></div>
-<script src="site.js?v=3"></script>
-<script src="home.js?v=3"></script>
+<script src="site.js?v=4"></script>
+<script src="home.js?v=4"></script>
 </body>
 </html>
