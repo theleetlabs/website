@@ -12,7 +12,7 @@ Then open http://localhost:4137. To deploy, upload this folder to any static hos
 - `updates.html` is where people ask for updates, and `privacy.html` says what we collect. `fonts.html` only forwards old links to `leet-type/`.
 - `site.js` runs the letters at the bottom of every page and the message about the fonts repo. `home.js` runs the size slider and the three font samples. `main.js` runs the gallery and playground on the Leet Type page.
 - Light mode is the default. `theme.js` remembers when someone picks dark.
-- The style and script links end in `?v=2`. Raise the number on every page when you change those files, so visitors don't get old copies.
+- The style and script links end in `?v=3`. Raise the number on every page when you change those files, so visitors don't get old copies.
 - The header and footer are repeated on all four pages, so change them in each one.
 - Don't name unreleased products anywhere in this folder, including comments, file names and form values. Use the category and "Beta coming soon".
 - `style.css` starts with the colour and font variables.

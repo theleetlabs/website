@@ -1,12 +1,10 @@
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 // The headline and its size slider. Shrinking the headline fills the space around it with copies.
 {
   const SMALLEST = 14;
   const stage = document.getElementById("stage"), wall = stage.querySelector(".wall");
   const phrase = wall.querySelector(".phrase"), slider = document.getElementById("size");
   const out = document.querySelector("#sizer output");
-  let full, wide, tall, frame = 0;
+  let full, wide, tall;
 
   function measure() {
     full = parseFloat(getComputedStyle(stage).fontSize);
@@ -40,23 +38,10 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   document.getElementById("sizer").hidden = false;
   slider.value = 100;
-  slider.addEventListener("input", () => { cancelAnimationFrame(frame); draw(); });
-  slider.addEventListener("pointerdown", () => cancelAnimationFrame(frame));
+  slider.addEventListener("input", draw);
   addEventListener("resize", measure);
 
-  document.fonts.ready.then(() => {
-    measure();
-    if (still) return;
-    // One opening move, which also shows what the slider does
-    const start = performance.now(), from = 30, time = 1300;
-    const step = now => {
-      const t = Math.min(1, Math.max(0, now - start) / time);
-      slider.value = from + (100 - from) * (t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
-      draw();
-      if (t < 1) frame = requestAnimationFrame(step);
-    };
-    step(start);
-  });
+  document.fonts.ready.then(measure);
 }
 
 // Leet Grid: a lap timer
